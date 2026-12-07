@@ -70,14 +70,15 @@ hindi ko ito kailanman ikahihiya.</p></div></div></section>
 
 <audio id="music" loop preload="auto"><source src="it-might-be-you.mp3" type="audio/mpeg"><source src="it-might-be-you.mp3.mp3" type="audio/mpeg"></audio>
 <script>
-const photoFiles=['IMG_6945.jpeg','IMG_6946.jpeg','IMG_6947.jpeg','IMG_6948.jpeg','IMG_6949.jpeg','IMG_6950.jpeg','IMG_6951.jpeg','IMG_6952.jpeg','IMG_6953.jpeg','IMG_6954.jpeg'];
+const photoFiles=['IMG_6945.jpeg','IMG_6946.jpeg','IMG_6947.jpeg','IMG_6948.jpeg','IMG_6949.jpeg','IMG_6950.jpeg','IMG_6951.jpeg','IMG_6952.jpeg','IMG_6953.jpeg','IMG_6954.jpeg','IMG_6955.jpeg','IMG_6956.jpeg','IMG_6957.jpeg','IMG_6958.jpeg','IMG_6959.jpeg'];
 const data={
  reasons:['your eyes','your laughter','the way you love animals','I love you because it’s you','your smile','your warmth','your hair','your face','your lips','your heart','the kindness that you spread','your love','you','just because'],
- captions:['first kiss','first meeting after you confessed','you eating kimchi','one of my faves baby pic of you','you and the pride march cat hansel😚','one of my faves such a cutie','you spontaneously went here just because🥹','first “kiss”🙈','first cinema date after we dated','cute mo matulog🙈'],
+ captions:['first kiss','first meeting after you confessed','you eating kimchi','one of my faves baby pic of you','you and the pride march cat hansel😚','one of my faves such a cutie','you spontaneously went here just because🥹','first “kiss”🙈','first cinema date after we dated','cute mo matulog🙈','one of my fav random pics of us ang cutie🥹🫶','cute mo here, one of my fav pics of you plus miss ko na hair mo sm🥹','na para bang pagod ka na sa mga trip ku😞 HAHAHAHA cute mo','random pic of us again hehe😗','kumbaga nagp-pose aku tas ikaw😭🥹 HAHAHAHAHA kulet'],
  songs:[
   {title:'love',artist:'wave to earth',note:'',file:'love-by-wave-to-earth.mp3'},
   {title:'intertwine ft. the ridleys',artist:'over october',note:'I remember you, us, and our love in this song',file:'intertwine-ft-the-ridleys.mp3'},
-  {title:'if only',artist:'dove cameron',note:'I hope when the magic all runs out you’ll still be with me',file:'if-only-dove-cameron.mp3'}
+  {title:'if only',artist:'dove cameron',note:'I hope when the magic all runs out you’ll still be with me',file:'if-only-dove-cameron.mp3'},
+  {title:'Panata',artist:'mrld',note:'pinapanata kong ikaw lamang ang mamahalin hanggang dulo, sa’yo lamang ako kakapit at uuwi lalo na sa mga panahong hindi tayo nagkakaintindihan.',file:'panata-by-mrld.mp3'}
  ]
 };
 function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
@@ -90,7 +91,7 @@ selectedAudio.addEventListener('ended',()=>{if(selectedButton)selectedButton.tex
 function renderSongs(){document.getElementById('songList').innerHTML=data.songs.map((s,i)=>`<div class="song-row"><div class="song-info"><div class="song-title">${esc(s.title)}</div><span class="song-artist">${esc(s.artist)}</span>${s.note?`<span class="song-note">${esc(s.note)}</span>`:''}</div><button class="song-play" onclick="playSelected(data.songs[${i}],this)">Play</button></div>`).join('')}
 // Fireworks
 const canvas=document.getElementById('fireworksCanvas'),ctx=canvas.getContext('2d');let sparks=[],fireworksRunning=false;function resize(){canvas.width=innerWidth;canvas.height=document.getElementById('final').offsetHeight}resize();addEventListener('resize',resize);function burst(x,y){for(let i=0;i<90;i++){const a=Math.random()*Math.PI*2,s=1+Math.random()*4.5;sparks.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s,life:65+Math.random()*45})}}function fireworks(){if(!fireworksRunning)return;ctx.clearRect(0,0,canvas.width,canvas.height);sparks=sparks.filter(p=>p.life>0);sparks.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.vy+=.025;p.life--;ctx.fillStyle=`rgba(216,184,106,${Math.max(0,p.life/100)})`;ctx.fillRect(p.x,p.y,2.2,2.2)});if(sparks.length||fireworksRunning)requestAnimationFrame(fireworks)}function blowCandle(){const cake=document.getElementById('birthdayCake');cake.classList.add('blown');document.getElementById('blowButton').style.display='none';document.getElementById('blowNote').textContent='The candle is out. Now make your wish. ♡';document.getElementById('wishButton').classList.remove('hidden')}function makeWish(){if(fireworksRunning)return;fireworksRunning=true;document.getElementById('wishButton').textContent='✦ Wish made ✦';const final=document.getElementById('final');[0,450,900,1350,1800].forEach((delay,i)=>setTimeout(()=>burst(innerWidth*(.15+Math.random()*.7),final.offsetHeight*(.13+Math.random()*.34)),delay));setTimeout(()=>{fireworksRunning=false},2700);requestAnimationFrame(fireworks)}
-renderReasons();renderPhotos();renderSongs();loadText();
+renderReasons();renderPhotos();renderSongs();
 </script>
 </body>
 </html>
